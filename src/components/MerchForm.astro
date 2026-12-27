@@ -1,8 +1,8 @@
 ---
-// Posts to a Google Apps Script that adds the email to a sheet: see docs/email-capture-setup.md
-const FORM_ENDPOINT = import.meta.env.PUBLIC_STORE_ENDPOINT ?? '';
+// Sends to apps-script/Code.gs, which adds the email to a sheet. Setup: docs/forms-setup.md
+const endpoint = import.meta.env.PUBLIC_VOICE_ENDPOINT ?? '';
 ---
-<form class="store-form" method="post" data-endpoint={FORM_ENDPOINT}>
+<form class="store-form" method="post" data-endpoint={endpoint}>
   <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
   <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required />
   <button class="btn btn-accent" type="submit">Send</button>
@@ -10,6 +10,7 @@ const FORM_ENDPOINT = import.meta.env.PUBLIC_STORE_ENDPOINT ?? '';
 <p class="store-fine store-err" role="alert"></p>
 
 <script>
+  import { send } from '../scripts/forms';
   const form = document.querySelector<HTMLFormElement>('.store-form')!;
   const err = document.querySelector<HTMLElement>('.store-err')!;
   form.addEventListener('submit', async (e) => {
@@ -23,8 +24,7 @@ const FORM_ENDPOINT = import.meta.env.PUBLIC_STORE_ENDPOINT ?? '';
     try {
       btn.disabled = true;
       btn.textContent = 'Sending';
-      // Apps Script responses aren't CORS-readable; the write lands server-side and spam is filtered there too.
-      await fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+      await send(form.dataset.endpoint, { type: 'merch', ...Object.fromEntries(new FormData(form)) }, 30_000);
       form.outerHTML = '<p class="store-fine" role="status">Done. You\'ll hear from us when it drops.</p>';
     } catch {
       btn.disabled = false;

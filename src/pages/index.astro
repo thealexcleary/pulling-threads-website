@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Ticker from '../components/Ticker.astro';
 import EpisodeCard from '../components/EpisodeCard.astro';
 import MerchForm from '../components/MerchForm.astro';
+import VoiceNote from '../components/VoiceNote.astro';
 import { Content as Store } from '../content/store.md';
 import data from '../data/episodes.json';
 
@@ -39,9 +40,12 @@ const jsonLd = {
     <div class="wrap hero-content">
       <h1 class="hero-fade d1">Pulling Threads</h1>
       <p class="hero-sub hero-fade d2">Alex and Troy on life.</p>
-      <div class="hero-ctas hero-fade d3">
-        <a class="btn btn-primary" href="https://open.spotify.com/show/1et4gYjb2968Hfcfm0TQdW">Listen on Spotify</a>
-        <a class="btn btn-ghost" href="/episodes/">Browse all episodes</a>
+      <div class="hero-fade d3">
+        <VoiceNote />
+        <p class="hero-links">
+          <a href="https://open.spotify.com/show/1et4gYjb2968Hfcfm0TQdW">Listen on Spotify</a>
+          <a href="/episodes/">Browse all episodes</a>
+        </p>
       </div>
     </div>
   </header>

@@ -1,0 +1,63 @@
+---
+// The voice note recorder: on the home page behind one big button, and open on /voice/ (the link in the show notes).
+// Sends to apps-script/Code.gs. Setup: docs/forms-setup.md
+const { open = false } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_VOICE_ENDPOINT ?? '';
+---
+<div class="vn" data-endpoint={endpoint}>
+  <div class="vn-intro" hidden={open}>
+    <button class="btn btn-accent vn-open" type="button" aria-expanded="false" aria-controls="vn-panel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+      Drop us a voice note
+    </button>
+    <p class="vn-hint">We might play it on the pod.</p>
+  </div>
+
+  <div class="vn-panel" id="vn-panel" hidden={!open}>
+    <div class="vn-step" data-step="start">
+      <button class="vn-rec" type="button" aria-label="Start recording"><span></span></button>
+      <p class="vn-big">Tap to record</p>
+      <p class="vn-small">Up to 3 minutes. You can listen back before you send it.</p>
+    </div>
+
+    <div class="vn-step" data-step="recording" hidden>
+      <button class="vn-rec is-on" type="button" aria-label="Stop recording"><span></span></button>
+      <p class="vn-big vn-time" role="timer">0:00</p>
+      <p class="vn-small vn-left" aria-live="polite">Tap to stop</p>
+    </div>
+
+    <form class="vn-step" data-step="review" hidden>
+      <div class="vn-play">
+        <button class="vn-playbtn" type="button" aria-label="Play your recording">
+          <svg class="i-play" width="18" height="20" viewBox="0 0 26 30" fill="currentColor" aria-hidden="true"><path d="M0 0 L26 15 L0 30 Z"/></svg>
+          <svg class="i-stop" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="16" height="16" rx="2"/></svg>
+        </button>
+        <span class="vn-what">Listen back</span>
+        <button class="vn-link vn-again" type="button">Start again</button>
+      </div>
+      <audio preload="auto"></audio>
+      <label>Your name <i>optional</i><input name="name" autocomplete="given-name" maxlength="60" /></label>
+      <label>Email or Instagram, if you want a reply <i>optional</i><input name="contact" maxlength="120" autocapitalize="none" /></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="vn-trap" aria-hidden="true" />
+      <label class="vn-tick"><input type="checkbox" name="consent" required /> <span>You can play this on the podcast</span></label>
+      <button class="btn btn-accent vn-send" type="submit">Send it</button>
+      <a class="vn-link vn-save" hidden>Save it to your phone</a>
+    </form>
+
+    <div class="vn-step" data-step="sent" tabindex="-1" hidden>
+      <p class="vn-big">Got it. Cheers.</p>
+      <p class="vn-small">We'll have a listen before it goes anywhere near the pod.</p>
+      <button class="vn-link vn-another" type="button">Send another one</button>
+    </div>
+
+    <p class="vn-err" role="alert"></p>
+    <label class="vn-link vn-upload">Upload a voice memo instead
+      <input type="file" accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.wav,.aac,.ogg,.opus,.qta" />
+    </label>
+  </div>
+  <noscript><p class="vn-hint">The recorder needs JavaScript. DM us a voice note on Instagram instead: @pullingthreads.</p></noscript>
+</div>
+
+<script>
+  import '../scripts/voice-note';
+</script>

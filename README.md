@@ -28,5 +28,5 @@ That's it. If you break something, the old version is saved forever in the histo
 - `scripts/fetch-episodes.mjs` pulls the RSS feed into `src/data/episodes.json` at build time (falls back to the committed copy if the feed is down). Feed HTML is sanitised before rendering.
 - `src/data/registry.json` holds each episode's real number, Spotify ID and YouTube ID. It fixes the numbers and pictures, and adds episodes the feed leaves out. `"hidden": true` keeps an episode off the site (E59). The podcast pipeline adds new episodes.
 - Season 3 numbers work out from the feed. When a new season starts, add its offset in `scripts/lib/numbering.mjs`.
-- Store email form posts to a Google Apps Script (see `docs/email-capture-setup.md`); the endpoint is injected at build time from the `STORE_ENDPOINT` repo variable — never hardcode it.
+- The voice note recorder (home page and `/voice/`) and the merch form send to a Google Apps Script, `apps-script/Code.gs` (see `docs/forms-setup.md`). Its address comes from the `VOICE_ENDPOINT` repo variable at build time: never hardcode it.
 - `npm test` runs the data-transform tests. CI runs them plus a leaked-secret scan of the built output on every deploy.
