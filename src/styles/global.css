@@ -163,7 +163,7 @@ footer { padding:72px 0 40px; border-top:1px solid var(--border); background:#00
 .nav--solid .nav-inner { padding-bottom:14px; }
 
 /* ---------- episode detail ---------- */
-.episode { padding:140px 0 80px; max-width:760px; }
+.episode { padding:140px 24px 80px; max-width:808px; }
 .episode .ep-top { display:flex; gap:12px; font:700 11px/1.2 var(--body); letter-spacing:.08em; text-transform:uppercase; margin:0 0 14px; }
 .episode h1 { font:400 clamp(34px,5vw,54px)/1.05 var(--heading); text-transform:uppercase; letter-spacing:.02em; margin:0 0 24px; text-wrap:balance; }
 .episode .notes { color:var(--text-2); margin-top:28px; }
