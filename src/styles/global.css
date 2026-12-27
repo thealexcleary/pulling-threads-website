@@ -116,6 +116,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid v
 .duo figure:last-child { transform:rotate(2deg) translateY(26px) translateX(-6px); }
 .duo img { width:100%; aspect-ratio:4/5; object-fit:cover; }
 .duo figcaption { position:absolute; left:0; right:0; bottom:0; padding:40px 16px 12px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.9)); font:400 22px/1.1 var(--heading); letter-spacing:.05em; text-transform:uppercase; }
+.duo figure:last-child figcaption { padding-left:34px; }
 .about-copy h2 { font:400 clamp(38px,5vw,60px)/1.02 var(--heading); letter-spacing:.015em; text-transform:uppercase; margin:0 0 22px; text-wrap:balance; }
 .about-copy h2 .accent { color:var(--accent); }
 .about-copy p { color:var(--text-2); margin:0 0 18px; max-width:54ch; }

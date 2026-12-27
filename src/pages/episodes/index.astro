@@ -5,7 +5,7 @@ import data from '../../data/episodes.json';
 const count = data.episodes.length;
 ---
 <Base
-  title={`Every episode — Pulling Threads`}
+  title="Every episode | Pulling Threads"
   description={`All ${count} episodes of the Pulling Threads podcast by Alex and Troy Cleary. Search the archive and start listening.`}
 >
   <section class="eps" style="padding-top:140px">
@@ -22,7 +22,7 @@ const count = data.episodes.length;
       </div>
       <div class="ep-grid" id="grid">
         {data.episodes.map((ep) => (
-          <div class="ep-cell" data-search={`${ep.title.toLowerCase()} ${ep.excerpt.toLowerCase()} ep${ep.number} ep ${ep.number}`}>
+          <div class="ep-cell" data-search={`${ep.title.toLowerCase()} ${ep.excerpt.toLowerCase()} ${ep.number ? `ep${ep.number} ep ${ep.number} e${ep.number}` : ep.label.toLowerCase()}`}>
             <EpisodeCard episode={ep} showImage={data.showImage} />
           </div>
         ))}

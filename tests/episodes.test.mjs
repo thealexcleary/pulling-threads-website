@@ -34,14 +34,15 @@ describe('buildEpisodes', () => {
   const parsed = new XMLParser({ ignoreAttributes: false }).parse(xml);
   const items = [].concat(parsed.rss.channel.item);
 
-  it('numbers newest-first from total count', () => {
-    const eps = buildEpisodes(items, 83);
-    expect(eps[0].number).toBe(83);
-    expect(eps[1].number).toBe(82);
+  it('carries the feed season and episode, and leaves numbering to numbering.mjs', () => {
+    const eps = buildEpisodes([{ ...items[0], 'itunes:season': 3, 'itunes:episode': 51 }, { ...items[1], 'itunes:season': undefined, 'itunes:episode': undefined }]);
+    expect(eps[0]).toMatchObject({ season: 3, episode: 51 });
+    expect(eps[1]).toMatchObject({ season: null, episode: null });
+    expect(eps[0]).not.toHaveProperty('number');
   });
 
   it('produces unique slugs, ISO dates, string titles', () => {
-    const eps = buildEpisodes(items, 83);
+    const eps = buildEpisodes(items);
     expect(new Set(eps.map(e => e.slug)).size).toBe(eps.length);
     expect(eps[0].pubDate).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(typeof eps[0].title).toBe('string');
@@ -49,14 +50,14 @@ describe('buildEpisodes', () => {
   });
 
   it('carries audio url and duration', () => {
-    const eps = buildEpisodes(items, 83);
+    const eps = buildEpisodes(items);
     expect(eps[0].audioUrl).toMatch(/^https?:\/\//);
     expect(eps[0].duration).toMatch(/min$/);
   });
 
   it('deduplicates colliding slugs', () => {
     const twin = [{ ...items[0] }, { ...items[0] }];
-    const eps = buildEpisodes(twin, 2);
+    const eps = buildEpisodes(twin);
     expect(eps[0].slug).not.toBe(eps[1].slug);
   });
 });

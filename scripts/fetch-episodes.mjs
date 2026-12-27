@@ -2,9 +2,10 @@ import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { XMLParser } from 'fast-xml-parser';
 import { buildEpisodes, toHtml } from './lib/episodes.mjs';
 import { matchUploads } from './lib/thumbnails.mjs';
+import { mergeEpisodes } from './lib/numbering.mjs';
 
 const CHANNEL_ID = 'UCDqSBnaFFUb9iviQff33AGw';
-const youtubeMap = JSON.parse(readFileSync('src/data/youtube-map.json', 'utf8'));
+const registry = JSON.parse(readFileSync('src/data/registry.json', 'utf8'));
 
 const FEED = 'https://anchor.fm/s/f504ca18/podcast/rss';
 const OUT = 'src/data/episodes.json';
@@ -19,9 +20,11 @@ try {
   const data = {
     fetchedAt: new Date().toISOString(),
     showImage: channel['itunes:image']?.['@_href'] ?? '',
-    episodes: buildEpisodes(items, items.length),
+    episodes: mergeEpisodes(buildEpisodes(items), registry),
   };
-  for (const ep of data.episodes) ep.youtubeId = youtubeMap[String(ep.number)] ?? null;
+  for (const ep of data.episodes) {
+    if (!ep.label) console.warn(`::warning::no episode number for "${ep.title}": add it to src/data/registry.json`);
+  }
   try {
     const upXml = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`)).text();
     const up = new XMLParser({ ignoreAttributes: false }).parse(upXml);
@@ -29,18 +32,6 @@ try {
       title: String(e.title), videoId: String(e['yt:videoId']),
     }));
     matchUploads(data.episodes, uploads);
-    // persist newly matched ids so they survive after videos age out of the uploads feed
-    let mapChanged = false;
-    for (const ep of data.episodes) {
-      if (ep.youtubeId && youtubeMap[String(ep.number)] !== ep.youtubeId) {
-        youtubeMap[String(ep.number)] = ep.youtubeId;
-        mapChanged = true;
-      }
-    }
-    if (mapChanged) {
-      writeFileSync('src/data/youtube-map.json', JSON.stringify(youtubeMap, null, 1));
-      console.log('youtube-map.json updated with new matches');
-    }
   } catch { /* uploads feed is enhancement only */ }
 
   applyOverrides(data);

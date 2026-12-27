@@ -1,21 +1,28 @@
-# Two brothers from Mount Isa
+# Alex and Troy
 
-Pulling Threads is a weekly podcast from brothers **Alex and Troy Cleary**. Mostly talking shit, occasionally to great people...
+Two brothers who sit down every week, talk shit, and pull on whatever thread turned up. Work, money, renovations, and how this country actually runs. Occasionally there's a guest.
 
-The premise is simple: every week, life hands you a thread — a stupid renovation, a race that breaks you, a scam that nearly costs you four grand, a mate doing something extraordinary — and we pull on it until it unravels somewhere interesting. No script, no guru act, no ten-step framework for optimising your morning. Just two blokes having the conversation you'd have if your Sunday arvo beers came with microphones.
+No script and no guru act. It's the conversation you'd have in the crib room, with microphones.
 
 ## Alex
 
-Alex is an electrician who works in underground mines in Africa — weeks on, weeks off, which is why half the episodes open with him jetlagged. His story runs from booze and chaos to cold showers, 100km runs and discipline by choice. He once ran a marathon in Antarctica for the Black Dog Institute, in memory of our sister. He is the one who talks you into things.
+Alex works in a recycling plant. He's the younger one. He brings the numbers, runs the segments and is still renovating a house he can't seem to finish. He'll take a hard line on something, then argue himself out of it.
 
 ## Troy
 
-Troy is the one who gets talked into things. He's the reason the show is listenable — the grounding point, the voice of the bloke at home going "yeah but why would anyone do that?". He recently ran his first 50K ultra and beat Alex by twenty minutes, a fact Alex would like struck from the record and which will therefore be mentioned in every second episode forever.
+Troy works in an underground mine. He's the older one, and the storyteller: crib-room yarns, apprentice stitch-ups, and the time he mistook a robot vacuum for a home invader. He's also the one who pulls Alex up when he's gone too far.
 
 ## The segments
 
-- **Dog Act of the Week** — calling out lame, cowardly or dishonest behaviour, wherever it's found.
-- **Harry of the Week** — celebrating an extraordinary feat of endurance or courage, named for the Hardcore Harry's community.
-- **Listener feedback** — your messages, read out and argued about.
+- **That's Interesting**: weird, funny or surprising things people do.
+- **What Makes You a Bitch**: small, weak behaviour, called out.
+- **Stingy or Smart**: someone's money-saving trick, put to a verdict.
+- **Crib Time Stories**: yarns from the mine and the plant.
+- **List of the Week**: a ranked list you'll disagree with.
+- **Life's Little Pleasures**: the small stuff that makes a day better.
+- **How They Get You**: how companies get your money through the fine print.
+- **The News**: what's going on in Australia this week.
+- **What Really Grinds My Gears**: everyday things that shit us.
+- **Dog Act of the Week**: someone who did something low, by name.
 
 New episode every week. [Listen on Spotify](https://open.spotify.com/show/1et4gYjb2968Hfcfm0TQdW), or find us on Instagram at [@pullingthreads](https://instagram.com/pullingthreads).

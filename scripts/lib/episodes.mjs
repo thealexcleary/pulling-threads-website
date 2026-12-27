@@ -21,9 +21,9 @@ export function excerptFrom(html, max = 220) {
   return text.slice(0, max).replace(/\s+\S*$/, '') + '…';
 }
 
-export function buildEpisodes(items, totalCount) {
+export function buildEpisodes(items) {
   const seen = new Map();
-  return items.map((item, i) => {
+  return items.map((item) => {
     const title = String(item.title ?? '');
     let slug = slugify(title);
     const n = (seen.get(slug) || 0) + 1;
@@ -31,7 +31,8 @@ export function buildEpisodes(items, totalCount) {
     if (n > 1) slug = `${slug}-${n}`;
     const descriptionHtml = sanitizeHtml(String(item['content:encoded'] ?? item.description ?? ''));
     return {
-      number: totalCount - i,
+      season: Number(item['itunes:season']) || null,
+      episode: Number(item['itunes:episode']) || null,
       slug,
       title,
       descriptionHtml,

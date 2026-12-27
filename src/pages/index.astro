@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Ticker from '../components/Ticker.astro';
 import EpisodeCard from '../components/EpisodeCard.astro';
+import MerchForm from '../components/MerchForm.astro';
+import { Content as Store } from '../content/store.md';
 import data from '../data/episodes.json';
 
 const [latest, ...rest] = data.episodes;
 const grid = rest.slice(0, 6);
-const count = data.episodes.length;
 const latestThumb = latest.thumbnailUrl ?? data.showImage;
-const latestDate = new Date(latest.pubDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const latestDate = new Date(latest.pubDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,33 +29,33 @@ const jsonLd = {
 ---
 <Base
   heroNav
-  title="Pulling Threads — Australian podcast by Alex and Troy Cleary"
-  description="Mostly talking shit, occasionally to great people... A weekly Australian podcast from brothers Alex and Troy Cleary on life, training, money, mates and modern manhood."
+  title="Pulling Threads | Australian podcast by Alex and Troy Cleary"
+  description="Mostly talking shit, occasionally to great people. A weekly Australian podcast from brothers Alex and Troy Cleary about work, money, renovations and how this country actually runs."
   jsonLd={jsonLd}
 >
   <header class="hero" id="top">
-    <div class="hero-bg" role="img" aria-label="The Pulling Threads studio — two microphones facing each other"></div>
+    <div class="hero-bg" role="img" aria-label="The Pulling Threads studio: two microphones facing each other"></div>
     <Nav />
     <div class="wrap hero-content">
       <h1 class="hero-fade d1">Pulling Threads</h1>
-      <p class="hero-sub hero-fade d2">Alex and Troy Cleary on life, training, money, mates and modern manhood — <strong>no guru bullshit</strong>.</p>
+      <p class="hero-sub hero-fade d2">Alex and Troy on life.</p>
       <div class="hero-ctas hero-fade d3">
         <a class="btn btn-primary" href="https://open.spotify.com/show/1et4gYjb2968Hfcfm0TQdW">Listen on Spotify</a>
-        <a class="btn btn-ghost" href="/episodes/">Browse all {count} episodes</a>
+        <a class="btn btn-ghost" href="/episodes/">Browse all episodes</a>
       </div>
     </div>
   </header>
 
-  <Ticker count={count} />
+  <Ticker />
 
   <section class="latest-sec" id="latest">
     <div class="wrap latest">
-      <a class="vid" href={`/episodes/${latest.slug}/`} aria-label={`Play episode ${latest.number}`}>
-        <img src={latestThumb} alt={`${latest.title} — episode ${latest.number} thumbnail`} width="640" height="360" />
+      <a class="vid" href={`/episodes/${latest.slug}/`} aria-label={`Play ${latest.title}`}>
+        <img src={latestThumb} alt={`${latest.title} thumbnail`} width="640" height="360" />
         <span class="play"><span class="play-btn"><svg width="26" height="30" viewBox="0 0 26 30" fill="#fff" aria-hidden="true"><path d="M0 0 L26 15 L0 30 Z"/></svg></span></span>
       </a>
       <div class="latest-copy">
-        <span class="tag tag-red">Latest — Episode {latest.number}</span>
+        <span class="tag tag-red">{["Latest", latest.label].filter(Boolean).join(": ")}</span>
         <h2>{latest.title}</h2>
         <div class="meta"><span>{latestDate}</span><span>{latest.duration}</span></div>
         <p>{latest.excerpt}</p>
@@ -71,11 +72,11 @@ const jsonLd = {
       <div class="sec-head">
         <h2>Every <em>episode</em></h2>
       </div>
-      <p class="sec-sub">All {count} of them. Search for the one your mate wouldn't shut up about.</p>
+      <p class="sec-sub">Find the one your mate wouldn't shut up about.</p>
       <div class="ep-grid">
         {grid.map((ep) => <EpisodeCard episode={ep} showImage={data.showImage} />)}
       </div>
-      <div class="eps-more"><a class="btn btn-ghost" href="/episodes/">View all {count} episodes</a></div>
+      <div class="eps-more"><a class="btn btn-ghost" href="/episodes/">View all episodes</a></div>
     </div>
   </section>
 
@@ -86,21 +87,20 @@ const jsonLd = {
         <figure><img src="/images/troy.jpg" alt="Troy Cleary" loading="lazy" width="640" height="800" /><figcaption>Troy</figcaption></figure>
       </div>
       <div class="about-copy">
-        <h2>Two brothers <span class="accent">from Mount Isa</span></h2>
-        <p><strong>Alex</strong> is an electrician who works in underground mines in Africa, went from booze and chaos to 100km runs and cold showers, and once ran a marathon in Antarctica for the Black Dog Institute in memory of their sister.</p>
-        <p><strong>Troy</strong> is the reason the show is listenable. He's the one getting talked into ultramarathons against his better judgement, and he just beat Alex by 20 minutes in his first 50K. Alex would like that struck from the record.</p>
-        <p>Every week they sit down and pull at whatever thread life handed them &mdash; and follow it wherever it goes.</p>
-        <a class="btn btn-ghost" href="/about/" style="margin-top:10px">Read the full story</a>
+        <h2>Alex <span class="accent">and Troy</span></h2>
+        <p>Two brothers who sit down every week, talk shit, and pull on whatever thread turned up. Work, money, renovations, and how this country actually runs. Occasionally there's a guest.</p>
+        <p><strong>Alex</strong> works in a recycling plant. He's the younger one. He brings the numbers, runs the segments and is still renovating a house he can't seem to finish.</p>
+        <p><strong>Troy</strong> works in an underground mine. He's the older one, and the storyteller: crib-room yarns, apprentice stitch-ups, and the time he mistook a robot vacuum for a home invader.</p>
+        <a class="btn btn-ghost" href="/about/" style="margin-top:10px">More about the show</a>
       </div>
     </div>
   </section>
 
   <section class="store" id="store">
     <div class="wrap">
-      <span class="tag tag-line">Coming soon</span>
       <h2>Merch is coming</h2>
-      <p>No products yet. We're working on it. Or at least talking about working on it, which is basically the same thing.</p>
-      <a class="btn btn-ghost" href="/store/" style="margin-top:26px">Get first dibs</a>
+      <div class="store-copy"><Store /></div>
+      <MerchForm />
     </div>
   </section>
 </Base>

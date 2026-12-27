@@ -10,31 +10,33 @@ export function getStaticPaths() {
 }
 
 const { ep, prev, next } = Astro.props;
+const player = `https://open.spotify.com/embed/${ep.spotifyId ? `episode/${ep.spotifyId}` : 'show/1et4gYjb2968Hfcfm0TQdW'}`;
+const named = (e) => [e.label, e.title].filter(Boolean).join(': ');
 const thumb = ep.thumbnailUrl ?? data.showImage;
-const date = new Date(ep.pubDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const date = new Date(ep.pubDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'PodcastEpisode',
   name: ep.title,
   url: new URL(`/episodes/${ep.slug}/`, Astro.site).href,
-  episodeNumber: ep.number,
+  ...(ep.number && { episodeNumber: ep.number }),
   datePublished: ep.pubDate,
   timeRequired: ep.duration,
   description: ep.excerpt,
-  associatedMedia: { '@type': 'MediaObject', contentUrl: ep.audioUrl },
+  ...(ep.audioUrl && { associatedMedia: { '@type': 'MediaObject', contentUrl: ep.audioUrl } }),
   partOfSeries: { '@type': 'PodcastSeries', name: 'Pulling Threads', url: 'https://pullingthreads.com.au' },
   image: thumb,
 };
 ---
-<Base title={`${ep.title} — Pulling Threads EP ${ep.number}`} description={ep.excerpt} image={thumb} jsonLd={jsonLd}>
+<Base title={[ep.title, `Pulling Threads ${ep.label}`.trim()].join(" | ")} description={ep.excerpt} image={thumb} jsonLd={jsonLd}>
   <article class="wrap episode">
-    <p class="ep-top"><span class="ep-num">EP {ep.number}</span><span class="ep-date">{date}</span><span class="ep-date">{ep.duration}</span></p>
+    <p class="ep-top">{ep.label && <span class="ep-num">{ep.label}</span>}<span class="ep-date">{date}</span><span class="ep-date">{ep.duration}</span></p>
     <h1>{ep.title}</h1>
     <iframe
       title="Spotify player"
       style="border-radius:12px"
-      src="https://open.spotify.com/embed/show/1et4gYjb2968Hfcfm0TQdW"
+      src={player}
       width="100%" height="152" frameborder="0" loading="lazy"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
     {ep.youtubeId && (
@@ -42,8 +44,8 @@ const jsonLd = {
     )}
     <div class="notes" set:html={ep.descriptionHtml} />
     <nav class="prevnext" aria-label="Episode navigation">
-      {prev ? <a href={`/episodes/${prev.slug}/`}>&larr; EP {prev.number}: {prev.title}</a> : <span />}
-      {next ? <a href={`/episodes/${next.slug}/`}>EP {next.number}: {next.title} &rarr;</a> : <span />}
+      {prev ? <a href={`/episodes/${prev.slug}/`}>&larr; {named(prev)}</a> : <span />}
+      {next ? <a href={`/episodes/${next.slug}/`}>{named(next)} &rarr;</a> : <span />}
     </nav>
   </article>
 </Base>

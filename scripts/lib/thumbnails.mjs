@@ -6,13 +6,9 @@ export function thumbnailUrl(episode, showImage) {
     : showImage;
 }
 
+// The live channel feed is the source of truth: an exact title match replaces a stored id
+// (covers deleted and re-uploaded videos, which has happened to E83 and E86).
 export function matchUploads(episodes, uploads) {
   const byTitle = new Map(uploads.map(u => [normTitle(u.title), u.videoId]));
-  for (const ep of episodes) {
-    // The live channel feed is the source of truth: an exact title match
-    // replaces a stored id (covers deleted/re-uploaded videos).
-    const fresh = byTitle.get(normTitle(ep.title));
-    if (fresh) ep.youtubeId = fresh;
-    else if (!ep.youtubeId) ep.youtubeId = null;
-  }
+  for (const ep of episodes) ep.youtubeId = byTitle.get(normTitle(ep.title)) ?? ep.youtubeId ?? null;
 }
