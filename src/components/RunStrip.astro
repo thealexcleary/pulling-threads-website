@@ -1,0 +1,28 @@
+---
+// The run club on the home page: the next run from src/data/runs.json, linking to the sign-up page.
+import runs from '../data/runs.json';
+const part = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { timeZone: 'UTC', ...o });
+---
+<section class="run-strip" aria-labelledby="run-strip-h">
+  <div class="wrap run-strip-in">
+    <div>
+      <h2 id="run-strip-h">Join our <em>run club</em></h2>
+      <p>Once a month, on a trail, talking shit the whole way.</p>
+      {runs.map((r) => (
+        <p class="run-next" data-date={r.date} hidden>
+          <b>Next run:</b> {r.tbc
+            ? `${part(r.date, { month: 'long' })}, date TBC`
+            : [`${part(r.date, { weekday: 'long' })} ${part(r.date, { day: 'numeric' })} ${part(r.date, { month: 'long' })}`, r.time, r.where].filter(Boolean).join(', ')}
+        </p>
+      ))}
+    </div>
+    <a class="btn btn-accent" href="/runclub/">Come for a run</a>
+  </div>
+</section>
+
+<script>
+  // worked out in the browser, so a run that's been and gone gives way to the next one by itself
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Melbourne' });
+  const next = [...document.querySelectorAll<HTMLElement>('.run-next')].find((p) => p.dataset.date! >= today);
+  if (next) next.hidden = false;
+</script>
