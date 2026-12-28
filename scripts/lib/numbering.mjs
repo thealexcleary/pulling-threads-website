@@ -2,8 +2,8 @@ import { slugify, excerptFrom, sanitizeHtml } from './episodes.mjs';
 import { normTitle } from './thumbnails.mjs';
 
 // Total episode number = offset + the feed's episode number for that season. Only seasons whose feed numbers are
-// reliable belong here (season 2's aren't, but those titles carry their own #NNN). When a season is over, the next
-// one's offset is its last total number: add it here.
+// reliable belong here (season 2's aren't, but those titles carry their own #NNN). Later seasons don't need a line: the
+// pipeline adds each new episode to the registry.
 const SEASON_OFFSET = { 3: 57 };
 
 const titleNumber = (title) => {
@@ -17,6 +17,10 @@ export function resolveNumber({ title, season, episode }, registry) {
   if (known) return known.number;
   const inTitle = titleNumber(title);
   if (inTitle !== null) return inTitle;
+  // "E109-S4E1" says it too, so a title changed later in Spotify keeps its number and picture. Not season 2: its
+  // feed numbers are wrong.
+  const byId = season >= 3 && episode && registry.find((r) => r.id?.endsWith(`-S${season}E${episode}`));
+  if (byId) return byId.number;
   if (episode && SEASON_OFFSET[season] !== undefined) return SEASON_OFFSET[season] + Number(episode);
   return null;
 }

@@ -23,6 +23,11 @@ describe('resolveNumber', () => {
   it('uses the registry title when the feed has no season', () => {
     expect(resolveNumber({ title: 'The greatest heist in mining history!', season: null, episode: null }, registry)).toBe(85);
   });
+  it('keeps the number when a title is changed later in Spotify', () => {
+    const reg = [...registry, { number: 109, id: 'E109-S4E1', title: 'First one of the new year' }];
+    expect(resolveNumber({ title: 'Something else now', season: 4, episode: 1 }, reg)).toBe(109);
+    expect(resolveNumber({ title: 'Something else now', season: 4, episode: 11 }, reg)).toBeNull();
+  });
   it('gives no number rather than guessing', () => {
     expect(resolveNumber({ title: '#Bonus - Find That Dog', season: 2, episode: null }, registry)).toBeNull();
     expect(resolveNumber({ title: 'First one of the new year', season: 4, episode: 1 }, registry)).toBeNull();
