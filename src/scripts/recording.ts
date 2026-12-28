@@ -1,5 +1,5 @@
 // The parts of the voice note recorder that don't need a page, so they can be tested.
-export const MAX_MS = 3 * 60_000;
+export const MAX_MS = 2 * 60_000;
 export const MIN_MS = 2_000;
 export const WARN_MS = 15_000;
 export const MAX_BYTES = 15 * 1024 * 1024;
@@ -27,7 +27,7 @@ export const typeOf = (file: { name: string; type: string }) =>
 export function fileProblem(file: { name: string; type: string; size: number }): string {
   if (!typeOf(file)) return "That isn't a sound file. A voice memo, MP3 or M4A will work.";
   if (!file.size) return 'That file is empty. Try another one.';
-  if (file.size > MAX_BYTES) return "That one's too big. Keep it under 15 MB, about 3 minutes.";
+  if (file.size > MAX_BYTES) return "That one's too big. Keep it under 15 MB, about 2 minutes.";
   return '';
 }
 
@@ -44,7 +44,7 @@ export const micProblem = (errorName: string) =>
 export const sendProblem = (code: string) =>
   ({
     busy: "Heaps of these are coming in right now. Give it an hour and try again.",
-    size: "That one's too big to send. Keep it under 3 minutes.",
+    size: "That one's too big to send. Keep it under 2 minutes.",
     format: "We can't read that kind of file. Try an M4A or MP3.",
     consent: 'Tick the box so we can play it.',
   } as Record<string, string>)[code] ?? "It didn't send. Your recording is still here, so try again or save it to your phone.";
