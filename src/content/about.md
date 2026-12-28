@@ -1,6 +1,6 @@
 # Alex and Troy
 
-Two brothers who sit down every week, talk shit, and pull on whatever thread turned up. Work, money, renovations, and how this country actually runs. Occasionally there's a guest.
+Mostly talking shit, occasionally to great people. Two Australian brothers on work, running and whatever's pissed us off this week. We both run further than we should.
 
 No script and no guru act. It's the conversation you'd have in the crib room, with microphones.
 

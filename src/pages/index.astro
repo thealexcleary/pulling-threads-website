@@ -13,12 +13,14 @@ const grid = rest.slice(0, 6);
 const latestThumb = latest.thumbnailUrl ?? data.showImage;
 const latestDate = new Date(latest.pubDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' });
 
+const about = "Mostly talking shit, occasionally to great people. Two Australian brothers on work, running and whatever's pissed us off this week. Troy works in an underground mine, Alex works in a recycling plant, and we both run further than we should.";
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'PodcastSeries',
   name: 'Pulling Threads',
   url: 'https://pullingthreads.com.au',
-  description: 'Mostly talking shit, occasionally to great people...',
+  description: about,
   image: new URL('/images/hero.jpg', Astro.site).href,
   webFeed: 'https://anchor.fm/s/f504ca18/podcast/rss',
   sameAs: [
@@ -31,7 +33,7 @@ const jsonLd = {
 <Base
   heroNav
   title="Pulling Threads | Australian podcast by Alex and Troy Cleary"
-  description="Mostly talking shit, occasionally to great people. A weekly Australian podcast from brothers Alex and Troy Cleary about work, money, renovations and how this country actually runs."
+  description={about}
   jsonLd={jsonLd}
 >
   <header class="hero" id="top">
@@ -92,7 +94,7 @@ const jsonLd = {
       </div>
       <div class="about-copy">
         <h2>Alex <span class="accent">and Troy</span></h2>
-        <p>Two brothers who sit down every week, talk shit, and pull on whatever thread turned up. Work, money, renovations, and how this country actually runs. Occasionally there's a guest.</p>
+        <p>Mostly talking shit, occasionally to great people. Two Australian brothers on work, running and whatever's pissed us off this week. We both run further than we should.</p>
         <p><strong>Alex</strong> works in a recycling plant. He's the younger one. He brings the numbers, runs the segments and is still renovating a house he can't seem to finish.</p>
         <p><strong>Troy</strong> works in an underground mine. He's the older one, and the storyteller: crib-room yarns, apprentice stitch-ups, and the time he mistook a robot vacuum for a home invader.</p>
         <a class="btn btn-ghost" href="/about/" style="margin-top:10px">More about the show</a>
