@@ -13,6 +13,6 @@ const items = [
 ---
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    {[...items, ...items].map((t) => <span>{t}</span>)}
+    {[1, 2].map(() => <div class="ticker-half">{items.map((t) => <span>{t}</span>)}</div>)}
   </div>
 </div>

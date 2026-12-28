@@ -1,15 +1,30 @@
 ---
 const { solid = false } = Astro.props;
+const spotify = 'https://open.spotify.com/show/1et4gYjb2968Hfcfm0TQdW';
+const links = [['/episodes/', 'Episodes'], ['/about/', 'About'], ['/store/', 'Store'], ['/voice/', 'Voice note']];
 ---
-<nav class={solid ? 'nav nav--solid' : 'nav'}>
+<nav class={solid ? 'nav nav--solid' : 'nav'} aria-label="Main">
   <div class="wrap nav-inner">
     <a class="nav-logo" href="/" aria-label="Pulling Threads home"><img src="/images/badge.png" alt="Pulling Threads" width="64" height="64" /></a>
     <div class="nav-links">
-      <a href="/episodes/">Episodes</a>
-      <a href="/about/">About</a>
-      <a href="/store/">Store</a>
-      <a href="/voice/">Voice note</a>
-      <a class="btn btn-ghost btn-sm" href="https://open.spotify.com/show/1et4gYjb2968Hfcfm0TQdW">Listen on Spotify</a>
+      {links.map(([href, name]) => <a href={href}>{name}</a>)}
+      <a class="btn btn-ghost btn-sm" href={spotify}>Listen on Spotify</a>
     </div>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="menu-panel">
+        <a href="/">Home</a>
+        {links.map(([href, name]) => <a href={href}>{name}</a>)}
+        <a href={spotify}>Listen on Spotify</a>
+      </div>
+    </details>
   </div>
 </nav>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  // coming back with the back button shouldn't show it still open
+  window.addEventListener('pageshow', () => { menu.open = false; });
+</script>

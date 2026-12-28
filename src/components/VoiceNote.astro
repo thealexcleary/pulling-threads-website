@@ -10,7 +10,6 @@ const endpoint = import.meta.env.PUBLIC_VOICE_ENDPOINT ?? '';
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
       Drop us a voice note
     </button>
-    <p class="vn-hint">We might play it on the pod.</p>
   </div>
 
   <div class="vn-panel" id="vn-panel" hidden={!open}>
@@ -46,7 +45,6 @@ const endpoint = import.meta.env.PUBLIC_VOICE_ENDPOINT ?? '';
 
     <div class="vn-step" data-step="sent" tabindex="-1" hidden>
       <p class="vn-big">Got it. Cheers.</p>
-      <p class="vn-small">We'll have a listen before it goes anywhere near the pod.</p>
       <button class="vn-link vn-another" type="button">Send another one</button>
     </div>
 
