@@ -1,5 +1,5 @@
 [
-  { "date": "2027-02-21", "time": "6am", "where": "Mackenzies Flat car park, Lerderderg", "map": "https://www.google.com/maps/search/?api=1&query=Mackenzies+Flat+Picnic+Area+Lerderderg" },
-  { "date": "2027-03-21", "time": "6am", "where": "Mackenzies Flat car park, Lerderderg", "map": "https://www.google.com/maps/search/?api=1&query=Mackenzies+Flat+Picnic+Area+Lerderderg" },
+  { "date": "2027-02-21", "time": "7:30am", "where": "Mackenzies Flat car park, Lerderderg", "map": "https://www.google.com/maps/search/?api=1&query=Mackenzies+Flat+Picnic+Area+Lerderderg" },
+  { "date": "2027-03-21", "time": "7:30am", "where": "Mackenzies Flat car park, Lerderderg", "map": "https://www.google.com/maps/search/?api=1&query=Mackenzies+Flat+Picnic+Area+Lerderderg" },
   { "date": "2027-04-30", "tbc": true, "where": "" }
 ]
