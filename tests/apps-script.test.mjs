@@ -30,7 +30,6 @@ beforeEach(() => {
 
 const runSheet = () => ({
   getLastRow: () => runs.length, appendRow: (r) => runs.push(r),
-  getRange: (r) => ({ getValues: () => runs.map((x) => [x[1]]), setValues: (v) => { runs[r - 1] = v[0]; } }),
 });
 const post = (p) => gs.doPost({ postData: { contents: typeof p === 'string' ? p : JSON.stringify(p) } });
 const note = (extra) => ({ type: 'voice', id: 'abcd1234-1', mime: 'audio/webm;codecs=opus', data: Buffer.from('hello').toString('base64'), consent: true, name: 'Dave', contact: '', website: '', ...extra });
@@ -91,11 +90,12 @@ describe('run club', () => {
     expect(runs[1].slice(1)).toEqual(['dave@example.com', "'Dave", "'0400 000 000", "'Shaz", "'+61 400 000 001"]);
     expect(rows).toHaveLength(1);
   });
-  it('signing up again fixes the details instead of adding a second row', () => {
+  it('signing up again adds a row and never changes the first one', () => {
     post(runner());
-    post(runner({ mobile: '0400 000 009' }));
-    expect(runs).toHaveLength(2);
-    expect(runs[1][3]).toBe("'0400 000 009");
+    post(runner({ contactMobile: '0400 000 009' }));
+    expect(runs).toHaveLength(3);
+    expect(runs[1][5]).toBe("'+61 400 000 001");
+    expect(runs[2][5]).toBe("'0400 000 009");
   });
   it.each([['name', { name: ' ' }], ['mobile', { mobile: '123' }], ['mobile', { mobile: 'call me 0400000000' }], ['email', { email: 'dave' }],
     ['contact', { contact: '' }], ['contactMobile', { contactMobile: '' }], ['spam', { website: 'x' }]])('turns away: %s', (error, extra) => {

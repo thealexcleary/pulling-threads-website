@@ -89,10 +89,8 @@ function runclub_(p) {
   if (!sheet) { sheet = book.insertSheet('Run club'); sheet.appendRow(RUN_COLUMNS); }
   // the ' keeps the 0 on the front of a mobile, and stops a name being read as a formula
   const row = [new Date(), email].concat([name, mobile, contact, contactMobile].map(function (v) { return "'" + v; }));
-  const at = sheet.getRange(1, 2, sheet.getLastRow(), 1).getValues()
-    .findIndex(function (r) { return String(r[0]).toLowerCase() === email; });
-  if (at < 0) sheet.appendRow(row);
-  else sheet.getRange(at + 1, 1, 1, row.length).setValues([row]);   // signed up again: keep the latest details
+  // always a new row: nobody can change someone else's emergency contact just by knowing their email
+  sheet.appendRow(row);
   count_('runclub');
   return { ok: true };
 }
