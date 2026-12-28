@@ -1,5 +1,5 @@
-// Receives voice notes and merch emails from pullingthreads.com.au. Runs in alex@alexcleary.com's Google account.
-// Setup: docs/forms-setup.md. It can only add: a file to the _Inbox folder, or a row to the merch sheet.
+// Receives voice notes, merch emails and run club sign-ups from pullingthreads.com.au. Runs in alex@alexcleary.com's Google account.
+// Setup: docs/forms-setup.md. It can only add: a file to the _Inbox folder, or a row to the sheet.
 // The site shows "sent" only when this answers {ok: true}, so never say ok unless it's really saved.
 const VOICE_FOLDER = 'Pulling Threads Voice Notes';
 const SHEET_ID = '1yMZrN3Q5LouYh8VR9RlhoN7NSG9VIL8j369yjU578TM';
@@ -24,6 +24,7 @@ function doPost(e) {
     if (p.website) answer = no_('spam');   // a hidden field people never see
     else if (p.type === 'voice') answer = locked_(function () { return voice_(p); });
     else if (p.type === 'merch') answer = locked_(function () { return merch_(p); });
+    else if (p.type === 'runclub') answer = locked_(function () { return runclub_(p); });
     else answer = no_('type');
   } catch (err) {
     console.error(err);
@@ -69,6 +70,34 @@ function merch_(p) {
   return { ok: true };
 }
 
+const RUN_COLUMNS = ['When', 'Email', 'Name', 'Mobile', 'Emergency contact', 'Emergency mobile'];
+
+function runclub_(p) {
+  const email = text_(p.email, 200).toLowerCase();
+  const name = text_(p.name, 80);
+  const mobile = text_(p.mobile, 30);
+  const contact = text_(p.contact, 80);
+  const contactMobile = text_(p.contactMobile, 30);
+  if (!name) return no_('name');
+  if (!phone_(mobile)) return no_('mobile');
+  if (!/^[^\s@=+]+(\+[^\s@]*)?@[^\s@]+\.[^\s@]{2,}$/.test(email)) return no_('email');
+  if (!contact) return no_('contact');
+  if (!phone_(contactMobile)) return no_('contactMobile');
+  if (full_('runclub')) return no_('busy');
+  const book = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = book.getSheetByName('Run club');
+  if (!sheet) { sheet = book.insertSheet('Run club'); sheet.appendRow(RUN_COLUMNS); }
+  // the ' keeps the 0 on the front of a mobile, and stops a name being read as a formula
+  const row = [new Date(), email].concat([name, mobile, contact, contactMobile].map(function (v) { return "'" + v; }));
+  const at = sheet.getRange(1, 2, sheet.getLastRow(), 1).getValues()
+    .findIndex(function (r) { return String(r[0]).toLowerCase() === email; });
+  if (at < 0) sheet.appendRow(row);
+  else sheet.getRange(at + 1, 1, 1, row.length).setValues([row]);   // signed up again: keep the latest details
+  count_('runclub');
+  return { ok: true };
+}
+
+function phone_(v) { return /^\+?[\d\s().-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, '')); }
 function sheet_() { return SpreadsheetApp.openById(SHEET_ID).getSheetByName('Signups'); }
 function no_(error) { return { ok: false, error: error }; }
 function text_(v, max) { return String(v || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, max); }

@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const code = readFileSync('apps-script/Code.gs', 'utf8');
-let files, rows, broken, gs;
+let files, rows, runs, broken, gs;
 
 beforeEach(() => {
-  files = []; rows = [['When', 'Email']]; broken = false;
+  files = []; rows = [['When', 'Email']]; runs = null; broken = false;
   const cache = new Map();
   gs = vm.createContext({
     console: { error() {} },
@@ -22,12 +22,16 @@ beforeEach(() => {
       files.push(f);
       return f;
     } }) },
-    SpreadsheetApp: { openById: () => ({ getSheetByName: () => ({
+    SpreadsheetApp: { openById: () => ({ insertSheet: () => { runs = []; return runSheet(); }, getSheetByName: (n) => n === 'Run club' ? (runs && runSheet()) : ({
       getLastRow: () => rows.length, getRange: () => ({ getValues: () => rows.map((r) => [r[1]]) }), appendRow: (r) => rows.push(r) }) }) },
   });
   vm.runInContext(code, gs);
 });
 
+const runSheet = () => ({
+  getLastRow: () => runs.length, appendRow: (r) => runs.push(r),
+  getRange: (r) => ({ getValues: () => runs.map((x) => [x[1]]), setValues: (v) => { runs[r - 1] = v[0]; } }),
+});
 const post = (p) => gs.doPost({ postData: { contents: typeof p === 'string' ? p : JSON.stringify(p) } });
 const note = (extra) => ({ type: 'voice', id: 'abcd1234-1', mime: 'audio/webm;codecs=opus', data: Buffer.from('hello').toString('base64'), consent: true, name: 'Dave', contact: '', website: '', ...extra });
 
@@ -76,5 +80,30 @@ describe('merch emails', () => {
   it('takes a plus address, turns away nonsense and spreadsheet formulas', () => {
     expect(post({ type: 'merch', email: 'dave+pt@example.com' }).ok).toBe(true);
     for (const email of ['', 'dave', '=HYPERLINK("x")@a.com', '+1@a.com']) expect(post({ type: 'merch', email })).toEqual({ ok: false, error: 'email' });
+  });
+});
+
+describe('run club', () => {
+  const runner = (extra) => ({ type: 'runclub', name: 'Dave', mobile: '0400 000 000', email: 'Dave@example.com', contact: 'Shaz', contactMobile: '+61 400 000 001', website: '', ...extra });
+  it('makes the tab the first time and keeps the 0 on the mobile', () => {
+    expect(post(runner())).toEqual({ ok: true });
+    expect(runs[0]).toContain('Emergency contact');
+    expect(runs[1].slice(1)).toEqual(['dave@example.com', "'Dave", "'0400 000 000", "'Shaz", "'+61 400 000 001"]);
+    expect(rows).toHaveLength(1);
+  });
+  it('signing up again fixes the details instead of adding a second row', () => {
+    post(runner());
+    post(runner({ mobile: '0400 000 009' }));
+    expect(runs).toHaveLength(2);
+    expect(runs[1][3]).toBe("'0400 000 009");
+  });
+  it.each([['name', { name: ' ' }], ['mobile', { mobile: '123' }], ['mobile', { mobile: 'call me 0400000000' }], ['email', { email: 'dave' }],
+    ['contact', { contact: '' }], ['contactMobile', { contactMobile: '' }], ['spam', { website: 'x' }]])('turns away: %s', (error, extra) => {
+    expect(post(runner(extra))).toEqual({ ok: false, error });
+    expect(runs).toBe(null);
+  });
+  it("a name can't be a spreadsheet formula", () => {
+    post(runner({ name: '=IMPORTXML("x")' }));
+    expect(runs[1][2][0]).toBe("'");
   });
 });

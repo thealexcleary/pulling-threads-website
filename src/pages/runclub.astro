@@ -1,0 +1,83 @@
+---
+// The run club: dates come from src/data/runs.json ("where" is empty until the spot is picked).
+// Sign-ups go to apps-script/Code.gs, which adds them to a private sheet. Setup: docs/forms-setup.md
+import Base from '../layouts/Base.astro';
+import runs from '../data/runs.json';
+const endpoint = import.meta.env.PUBLIC_VOICE_ENDPOINT ?? '';
+const part = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { timeZone: 'UTC', ...o });
+---
+<Base title="Run club | Pulling Threads" description="A trail run in Victoria once a month with Alex and Troy. Put your name down.">
+  <section class="run-page">
+    <div class="wrap">
+      <h1>Run <em>club</em></h1>
+      <p class="run-sub">Once a month, on a trail, talking shit the whole way. If you want to come and spin yarns and run, put your name down.</p>
+      <div class="run-grid">
+        <div>
+          <h2>The dates</h2>
+          <ul class="run-dates">
+            {runs.map((r) => (
+              <li data-date={r.date}>
+                <time datetime={r.date}><small>{part(r.date, { weekday: 'long' })}</small>{part(r.date, { day: 'numeric' })} {part(r.date, { month: 'short' })}</time>
+                <p>{r.where || "Victoria. We'll message you the spot and the time."}</p>
+              </li>
+            ))}
+          </ul>
+          <h2>What you're in for</h2>
+          <ul class="run-know">
+            <li><b>10 to 20 km</b> on a trail.</li>
+            <li><b>A few Heaps Normals</b> in the esky at the end.</li>
+            <li><b>If nobody turns up</b>, it's just the two of us.</li>
+          </ul>
+        </div>
+        <div>
+          <form class="run-form" method="post" data-endpoint={endpoint}>
+            <h2>I'm in</h2>
+            <label>Name<input name="name" autocomplete="name" maxlength="80" required /></label>
+            <label>Mobile<input name="mobile" type="tel" autocomplete="tel" maxlength="30" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+            <fieldset>
+              <legend>Emergency contact</legend>
+              <label>Their name<input name="contact" autocomplete="off" maxlength="80" required /></label>
+              <label>Their mobile<input name="contactMobile" type="tel" autocomplete="off" maxlength="30" required /></label>
+            </fieldset>
+            <input class="run-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-accent" type="submit">Put my name down</button>
+            <p class="run-err" role="alert"></p>
+            <p class="run-fine">Only Alex and Troy see this, and it's only for run club.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { send, SendError } from '../scripts/forms';
+  // a run that's been and gone drops off by itself
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Melbourne' });
+  document.querySelectorAll<HTMLElement>('.run-dates li').forEach((li) => { li.hidden = li.dataset.date! < today; if (li.hidden) li.style.display = 'none'; });
+
+  const form = document.querySelector<HTMLFormElement>('.run-form')!;
+  const err = form.querySelector<HTMLElement>('.run-err')!;
+  const wrong: Record<string, string> = {
+    name: 'Chuck your name in.', mobile: "That mobile doesn't look right.", email: "That email doesn't look right.",
+    contact: 'We need an emergency contact.', contactMobile: "Your emergency contact's mobile doesn't look right.",
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    err.textContent = '';
+    if (!form.dataset.endpoint) { err.textContent = "Sign-ups aren't open yet. DM us on Instagram instead."; return; }
+    try {
+      btn.disabled = true;
+      btn.textContent = 'Sending';
+      await send(form.dataset.endpoint, { type: 'runclub', ...Object.fromEntries(new FormData(form)) }, 30_000);
+      form.innerHTML = '<h2 tabindex="-1">You\'re in.</h2><p class="run-sub" role="status">We\'ll message you before the run with the spot and the time.</p>';
+      form.querySelector('h2')!.focus();
+    } catch (x) {
+      btn.disabled = false;
+      btn.textContent = 'Put my name down';
+      err.textContent = (x instanceof SendError && wrong[x.code]) || "That didn't work. Try again or DM us on Instagram.";
+    }
+  });
+</script>

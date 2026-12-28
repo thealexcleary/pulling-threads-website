@@ -19,12 +19,14 @@ gh variable set VOICE_ENDPOINT --repo thealexcleary/pulling-threads-website --bo
 gh workflow run deploy.yml --repo thealexcleary/pulling-threads-website
 ```
 
+Run club sign-ups (/runclub/) go to a **Run club** tab in the same sheet. The script makes the tab on the first sign-up.
+
 To change the script later: paste the new code, then **Deploy** > **Manage deployments** > pencil > **New version**. That
 keeps the same URL.
 
 ## What it can and can't do
 
-- The `/exec` address is public. All it can do is add a recording to `_Inbox` or an email to the sheet, 30 of each an hour.
+- The `/exec` address is public. All it can do is add a recording to `_Inbox` an email or a run club sign-up to the sheet, 30 of each an hour.
   It can't list, read or delete anything.
 - It turns away: no tick on "You can play this on the podcast", anything that isn't a sound or phone video file, anything
   over 15 MB, and bots that fill in the hidden field.
