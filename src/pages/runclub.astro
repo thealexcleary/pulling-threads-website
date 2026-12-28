@@ -21,7 +21,7 @@ const part = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T00:00:
                 {r.tbc
                   ? <time datetime={r.date.slice(0, 7)}><small>Date TBC</small>{part(r.date, { month: 'long' })}</time>
                   : <time datetime={r.date}><small>{part(r.date, { weekday: 'long' })}</small>{part(r.date, { day: 'numeric' })} {part(r.date, { month: 'short' })}</time>}
-                <p>{r.where || (r.tbc ? "We'll put the date up here once it's locked in." : "Victoria. We'll message you the spot and the time.")}</p>
+                <p>{r.where ? <><b>{r.time}</b><br /><a href={r.map}>{r.where}</a></> : (r.tbc ? "We'll put the date up here once it's locked in." : "Victoria. We'll message you the spot and the time.")}</p>
               </li>
             ))}
           </ul>
@@ -75,7 +75,7 @@ const part = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T00:00:
       btn.disabled = true;
       btn.textContent = 'Sending';
       await send(form.dataset.endpoint, { type: 'runclub', ...Object.fromEntries(new FormData(form)) }, 30_000);
-      form.innerHTML = '<h2 tabindex="-1">You\'re in.</h2><p class="run-sub" role="status">We\'ll message you before the run with the spot and the time.</p>';
+      form.innerHTML = '<h2 tabindex="-1">You\'re in.</h2><p class="run-sub" role="status">We\'ll message you if anything changes.</p>';
       form.querySelector('h2')!.focus();
     } catch (x) {
       btn.disabled = false;

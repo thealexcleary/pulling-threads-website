@@ -207,6 +207,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid v
 .run-dates time { flex:none; width:112px; white-space:nowrap; font:400 34px/1 var(--heading); letter-spacing:.02em; text-transform:uppercase; }
 .run-dates time small { display:block; font:600 12px/1.2 var(--body); letter-spacing:.1em; color:var(--accent); margin-bottom:6px; }
 .run-dates p { margin:0; color:var(--text-2); }
+.run-dates p b { color:var(--text); font-weight:600; }
+.run-dates p a { text-decoration:underline; text-underline-offset:3px; }
 .run-know { margin:0; padding:0; list-style:none; color:var(--text-2); }
 .run-know li { padding:0 0 12px; }
 .run-know b { color:var(--text); font-weight:600; }
