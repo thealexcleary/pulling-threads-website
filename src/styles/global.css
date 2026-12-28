@@ -215,6 +215,17 @@ footer { padding:72px 0 40px; border-top:1px solid var(--border); background:#00
 .episode h1 { font:400 clamp(34px,5vw,54px)/1.05 var(--heading); text-transform:uppercase; letter-spacing:.02em; margin:0 0 24px; text-wrap:balance; }
 .episode .notes { color:var(--text-2); margin-top:28px; }
 .episode .notes p { margin:0 0 16px; }
+.ep-buttons { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 0; }
+.transcript { margin-top:36px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); color:var(--text-2); scroll-margin-top:90px; }
+.transcript summary { display:flex; align-items:center; justify-content:space-between; padding:18px 0; cursor:pointer; list-style:none; color:var(--text); }
+.transcript summary::-webkit-details-marker { display:none; }
+.transcript summary::after { content:"+"; font-size:28px; line-height:1; color:var(--accent); }
+.transcript[open] summary::after { content:"\2212"; }
+.transcript summary h2 { margin:0; font-size:22px; }
+.transcript p { margin:0 0 14px; overflow-wrap:anywhere; }
+.transcript .transcript-note { color:var(--text-3); font-size:14px; }
+.transcript .t { color:var(--text-3); font-size:13px; font-variant-numeric:tabular-nums; margin-right:10px; }
+.transcript b { color:var(--text); margin-right:8px; }
 .prevnext { display:flex; justify-content:space-between; gap:24px; margin-top:48px; padding-top:24px; border-top:1px solid var(--border); font:600 13px/1.4 var(--body); text-transform:uppercase; letter-spacing:.05em; }
 .prevnext a { color:var(--text-2); max-width:44%; }
 .prevnext a:hover { color:var(--text); }

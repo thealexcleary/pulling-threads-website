@@ -9,7 +9,13 @@ export function getStaticPaths() {
   }));
 }
 
+// One file per episode, by its real number: [seconds or null, speaker or "", text]. The pipeline adds each new one.
+const transcripts = import.meta.glob('../../data/transcripts/*.json', { eager: true, import: 'default' });
+
 const { ep, prev, next } = Astro.props;
+const transcript = (ep.number && transcripts[`../../data/transcripts/${ep.number}.json`]) || null;
+const clock = (t) => [t >= 3600 && Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60]
+  .filter((x) => x !== false).map((x, i) => (i ? String(x).padStart(2, '0') : x)).join(':');
 const player = `https://open.spotify.com/embed/${ep.spotifyId ? `episode/${ep.spotifyId}` : 'show/1et4gYjb2968Hfcfm0TQdW'}`;
 const named = (e) => [e.label, e.title].filter(Boolean).join(': ');
 const thumb = ep.thumbnailUrl ?? data.showImage;
@@ -39,13 +45,33 @@ const jsonLd = {
       src={player}
       width="100%" height="152" frameborder="0" loading="lazy"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-    {ep.youtubeId && (
-      <p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href={`https://www.youtube.com/watch?v=${ep.youtubeId}`}>Watch on YouTube</a></p>
+    {(ep.youtubeId || transcript) && (
+      <p class="ep-buttons">
+        {ep.youtubeId && <a class="btn btn-ghost btn-sm" href={`https://www.youtube.com/watch?v=${ep.youtubeId}`}>Watch on YouTube</a>}
+        {transcript && <a class="btn btn-ghost btn-sm" href="#transcript">Read the transcript</a>}
+      </p>
     )}
     <div class="notes" set:html={ep.descriptionHtml} />
+    {transcript && (
+      <details class="transcript" id="transcript">
+        <summary><h2>Transcript</h2></summary>
+        <p class="transcript-note">Transcribed by a computer, so it'll get some words wrong.</p>
+        {transcript.map(([t, who, text]) => (
+          <p>{t !== null && <span class="t">{clock(t)}</span>}{who && <b>{who}</b>}{text}</p>
+        ))}
+      </details>
+    )}
     <nav class="prevnext" aria-label="Episode navigation">
       {prev ? <a href={`/episodes/${prev.slug}/`}>&larr; {named(prev)}</a> : <span />}
       {next ? <a href={`/episodes/${next.slug}/`}>{named(next)} &rarr;</a> : <span />}
     </nav>
   </article>
 </Base>
+
+<script>
+  // "Read the transcript" opens it as well as jumping to it. Without this it still jumps there, closed.
+  const box = document.querySelector<HTMLDetailsElement>('#transcript');
+  const open = () => { if (box && location.hash === '#transcript') { box.open = true; box.scrollIntoView(); } };
+  document.querySelector('a[href="#transcript"]')?.addEventListener('click', () => setTimeout(open));
+  open();
+</script>
