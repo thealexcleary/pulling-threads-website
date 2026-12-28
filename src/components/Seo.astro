@@ -1,5 +1,7 @@
 ---
-const { title, description, image = '/images/hero.jpg', jsonLd } = Astro.props;
+// The picture a link shows in WhatsApp, Messages, Facebook. Apps cache it by address: to change it, use a new filename.
+const SHARE = '/images/share.jpg';
+const { title, description, image = SHARE, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const img = new URL(image, Astro.site);
 ---
@@ -12,5 +14,8 @@ const img = new URL(image, Astro.site);
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={img} />
+{image === SHARE && <meta property="og:image:width" content="1200" />}
+{image === SHARE && <meta property="og:image:height" content="630" />}
+{image === SHARE && <meta property="og:image:alt" content="Pulling Threads" />}
 <meta name="twitter:card" content="summary_large_image" />
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
